@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('./fonts/clash-display-variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Clash Display', var(--font-sans);
+  --container-8xl: 90rem;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: light-dark(var(--color-neutral-400), var(--color-neutral-700)) transparent;
+  }
+}
+
+/* Console startup replay (components/Console.jsx) */
+@property --ms {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.console-timer::before {
+  content: counter(ms) ' ms';
+}
+
+.console-timer {
+  counter-reset: ms var(--ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .console-timer {
+    animation: console-timer var(--duration) linear backwards;
+  }
+
+  .console-line {
+    animation: console-line 1ms var(--at) backwards;
+  }
+}
+
+@keyframes console-timer {
+  from {
+    --ms: 0;
+  }
+}
+
+@keyframes console-line {
+  from {
+    visibility: hidden;
+  }
+}

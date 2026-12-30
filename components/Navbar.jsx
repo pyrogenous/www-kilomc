@@ -1,6 +1,6 @@
 // Set external to true to show the external link icon after the label
 const links = [
-  { href: '/docs', label: 'Docs', external: true },
+  { href: 'https://docs.kilomc.org', label: 'Docs', external: true },
   { href: '/contribute', label: 'Contribute', external: false },
 ]
 

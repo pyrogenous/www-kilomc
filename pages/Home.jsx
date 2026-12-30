@@ -54,7 +54,7 @@ export function Home() {
             <Button href="/get/" variant="primary" className="mr-2">
               Downloads
             </Button>
-            <Button href="/docs/intro" variant="secondary" className="mr-2">
+            <Button href="https://docs.kilomc.org/guide/getting-started" variant="secondary" className="mr-2">
               Documentation
             </Button>
           </div>

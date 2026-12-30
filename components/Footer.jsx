@@ -4,7 +4,8 @@ const quicklinks = [
   {
     title: 'Resources',
     links: [
-      { href: '/docs', label: 'Docs' },
+      { href: '/get/', label: 'Download' },
+      { href: 'https://docs.kilomc.org', label: 'Docs' },
     ],
   },
   {

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, runnerImport } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
+import { seo } from './seo.js'
 
 const renderer = fileURLToPath(new URL('./src/render.jsx', import.meta.url))
 
@@ -20,13 +21,15 @@ const staticReact = {
   },
 }
 
+const pages = ['index.html', 'software.html', 'contribute.html', 'get/index.html']
+
 export default defineConfig({
-  plugins: [tailwindcss(), staticReact],
+  plugins: [tailwindcss(), staticReact, seo(pages)],
   // Multi-page site: unknown URLs return 404 instead of falling back to index.html
   appType: 'mpa',
   build: {
     rolldownOptions: {
-      input: ['index.html', 'software.html', 'contribute.html', 'get/index.html'],
+      input: pages,
     },
   },
 })

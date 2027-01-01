@@ -38,6 +38,8 @@ const systems = [
 
 const link =
   'rounded-sm underline underline-offset-4 transition-colors hover:text-pink-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:hover:text-pink-400'
+const tab =
+  'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-5 py-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current aria-selected:bg-white aria-selected:text-neutral-950 aria-selected:shadow-sm dark:text-neutral-400 dark:hover:text-white dark:aria-selected:bg-neutral-700 dark:aria-selected:text-white'
 const muted = 'text-neutral-600 dark:text-neutral-400'
 
 function SystemIcon({ path, className }) {
@@ -48,8 +50,17 @@ function SystemIcon({ path, className }) {
   )
 }
 
+function WarningIcon({ className = '' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={`size-4 shrink-0 text-amber-500 dark:text-yellow-400 ${className}`}>
+      <path fillRule="evenodd" d="M10.3 3.2a2 2 0 0 1 3.4 0l8.5 14.3a2 2 0 0 1-1.7 3H3.5a2 2 0 0 1-1.7-3zM11 8.5v5.5h2V8.5zM11 16v2h2v-2z" />
+    </svg>
+  )
+}
+
 /**
  * src/download.js fills in the version, date and sizes from GitHub, and suggests a build for the visitor's system.
+ * It also shows the tabs: Stable has the releases, Nightly the newest pre-release. Without JavaScript there is only Stable.
  * Once a download starts, the main button offers to try again and a link to the setup guide appears.
  */
 export function Download() {
@@ -62,8 +73,48 @@ export function Download() {
           <span className="bg-linear-to-r from-pink-600 to-fuchsia-500 bg-clip-text text-transparent dark:from-pink-300 dark:to-pink-500">Kilocore</span>
         </h1>
         <p>One file, nothing else to install. Pick your system, run it, and your server is up.</p>
+        <div
+          data-tabs
+          hidden
+          role="tablist"
+          aria-label="Version to download"
+          className="mx-auto flex w-fit gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-neutral-900"
+        >
+          {['Stable', 'Nightly'].map((name, index) => (
+            <button
+              key={name}
+              type="button"
+              role="tab"
+              id={`tab-${name.toLowerCase()}`}
+              data-tab={name.toLowerCase()}
+              aria-controls="builds"
+              aria-selected={index === 0}
+              tabIndex={index === 0 ? 0 : -1}
+              className={tab}
+            >
+              {name === 'Nightly' && (
+                <WarningIcon />
+              )}
+              {name}
+            </button>
+          ))}
+        </div>
+        <div
+          data-nightly
+          hidden
+          role="alert"
+          className="mx-auto max-w-4xl rounded-lg bg-amber-50 px-4 py-3 text-left text-sm text-amber-950 dark:border-yellow-400/40 dark:bg-yellow-400/10 dark:text-yellow-100"
+        >
+          <p className="flex items-center gap-2 font-medium">
+            <WarningIcon />
+            This is a pre-release version
+          </p>
+          <p className="mt-1">
+            It can have bugs or break your server. Keep a copy of your server folder, and use Stable for a server that people rely on.
+          </p>
+        </div>
         <p className={`mt-2 text-sm ${muted}`}>
-          <span data-version>Latest release</span> ·{' '}
+          <span data-version aria-live="polite">Latest release</span> ·{' '}
           <a data-notes href={`${repo}/releases/latest`} className={link}>
             Release notes
           </a>
@@ -97,52 +148,54 @@ export function Download() {
       </div>
 
 
-      <ul className="mt-12 grid gap-4 md:grid-cols-3">
-        {systems.map(({ name, icon, builds }) => (
-          <li key={name} data-system className="rounded-lg bg-neutral-100 p-6 dark:bg-neutral-900">
-            <h2 className="flex items-center gap-3 text-lg font-medium">
-              <SystemIcon path={icon} className="size-6" />
-              {name}
-            </h2>
-            <ul className="mt-4 space-y-4">
-              {builds.map(({ label, file }) => (
-                <li key={file} className="text-sm">
-                  <a data-file={file} data-name={label ? `${name}, ${label}` : name} href={`${latest}/${file}`} className={`font-medium ${link}`}>
-                    {label || 'Download'}
-                  </a>
-                  <p className={`mt-1 text-xs ${muted}`}>
-                    <span data-size={file} />
-                    <a href={`${latest}/${file}.sha256`} aria-label={`SHA-256 checksum for ${name} ${label}`.trim()} className={link}>
-                      SHA-256
+      <div id="builds" data-builds>
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          {systems.map(({ name, icon, builds }) => (
+            <li key={name} data-system className="rounded-lg bg-neutral-100 p-6 dark:bg-neutral-900">
+              <h2 className="flex items-center gap-3 text-lg font-medium">
+                <SystemIcon path={icon} className="size-6" />
+                {name}
+              </h2>
+              <ul className="mt-4 space-y-4">
+                {builds.map(({ label, file }) => (
+                  <li key={file} className="text-sm">
+                    <a data-file={file} data-name={label ? `${name}, ${label}` : name} href={`${latest}/${file}`} className={`font-medium ${link}`}>
+                      {label || 'Download'}
                     </a>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-
-      <section aria-labelledby="terminal" className="py-12">
-        <h2 id="terminal" className="mb-6 text-2xl font-semibold">Prefer the terminal?</h2>
-        <div className="space-y-4">
-          {systems.map(({ name, icon, shell, commands }) => (
-            <figure key={name} className="overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900">
-              <figcaption className="flex items-center gap-2 px-4 pt-3 text-sm font-medium">
-                <SystemIcon path={icon} className="size-4" />
-                {name} <span className={`font-normal ${muted}`}>({shell})</span>
-              </figcaption>
-              <pre tabIndex={0} className="overflow-x-auto px-4 py-3 font-mono text-xs leading-relaxed">
-                <code>{commands}</code>
-              </pre>
-            </figure>
+                    <p className={`mt-1 text-xs ${muted}`}>
+                      <span data-size={file} />
+                      <a href={`${latest}/${file}.sha256`} aria-label={`SHA-256 checksum for ${name} ${label}`.trim()} className={link}>
+                        SHA-256
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
-        <p className={`mt-4 text-sm ${muted}`}>
-          The first start writes a <code>server.toml</code> with every setting. Later, <code>kilocore update</code> gets you the
-          next release.
-        </p>
-      </section>
+        </ul>
+
+        <section aria-labelledby="terminal" className="py-12">
+          <h2 id="terminal" className="mb-6 text-2xl font-semibold">Prefer the terminal?</h2>
+          <div className="space-y-4">
+            {systems.map(({ name, icon, shell, commands }) => (
+              <figure key={name} className="overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900">
+                <figcaption className="flex items-center gap-2 px-4 pt-3 text-sm font-medium">
+                  <SystemIcon path={icon} className="size-4" />
+                  {name} <span className={`font-normal ${muted}`}>({shell})</span>
+                </figcaption>
+                <pre tabIndex={0} className="overflow-x-auto px-4 py-3 font-mono text-xs leading-relaxed">
+                  <code>{commands}</code>
+                </pre>
+              </figure>
+            ))}
+          </div>
+          <p className={`mt-4 text-sm ${muted}`}>
+            The first start writes a <code>server.toml</code> with every setting. Later, <code data-update>kilocore update</code> gets you
+            the next version.
+          </p>
+        </section>
+      </div>
       <script type="module" src="/src/download.js" />
     </Layout>
   )

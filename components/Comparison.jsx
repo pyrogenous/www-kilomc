@@ -8,8 +8,8 @@ const rows = [
   ['Open source', 'Yes', 'Yes', 'No', 'Yes', 'Yes'],
   ['Only lets real accounts in', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'],
   ['Uses all your CPU cores', ['Partly', 'If you turn it on'], 'Yes', ['Partly', 'Mostly just one'], ['Partly', 'Mostly just one'], 'Yes'],
-  ['See and chat with your friends', ['No', 'Coming next'], 'Yes', 'Yes', 'Yes', 'Yes'],
-  ['Remembers your world', ['No', 'Planned'], 'Yes', 'Yes', 'Yes', 'Yes'],
+  ['See and chat with your friends', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'],
+  ['Remembers your world', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'],
   ['Survival, with mobs and crafting', 'No', ['Partly', 'Still being built'], 'Yes', 'Yes', 'Yes'],
   ['Runs plugins', 'No', ['Yes', 'Made for Pumpkin'], 'No', 'Yes', ['Partly', 'Made for Folia']],
   ['Works behind a proxy like Velocity', 'No', 'Yes', 'No', 'Yes', 'Yes'],
@@ -22,7 +22,7 @@ const icons = {
   No: { path: 'M7 7l10 10M17 7L7 17', color: 'text-neutral-400 dark:text-neutral-500' },
 }
 
-function Icon({ answer }) {
+export function Icon({ answer }) {
   return (
     <svg
       aria-hidden="true"

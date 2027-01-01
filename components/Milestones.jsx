@@ -3,8 +3,9 @@ const milestones = [
   { name: 'Showing up in the server list', text: 'Status, MOTD, icon and self-update.', status: 'done' },
   { name: 'Logging in', text: 'Authentication, encryption and compression.', status: 'done' },
   { name: 'Walking around a world', text: 'Join, chunks, movement and keep-alive.', status: 'done' },
-  { name: 'Playing together', text: 'Player list, entity tracking and chat.', status: 'next' },
-  { name: 'Saving your progress', text: 'Saved worlds and player data.', status: 'planned' },
+  { name: 'Playing together', text: 'Player list, entity tracking and chat.', status: 'done' },
+  { name: 'A world to build in', text: 'Terrain, blocks, items and survival basics.', status: 'done' },
+  { name: 'Saving your progress', text: 'Saved worlds, and the land of Minecraft 26.3 from any seed.', status: 'done' },
 ]
 
 const statuses = {
@@ -25,7 +26,7 @@ export function Milestones() {
           {done} of {milestones.length} done
         </p>
       </div>
-      <ol className="grid gap-2 md:grid-cols-5">
+      <ol className="grid gap-2 md:grid-cols-3 lg:grid-cols-6">
         {milestones.map(({ name, text, status }, index) => (
           <li key={name} className="flex gap-4 md:flex-col">
             <span aria-hidden="true" className={`w-1 shrink-0 rounded-full md:h-1 md:w-full ${statuses[status].bar}`} />

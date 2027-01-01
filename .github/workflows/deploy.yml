@@ -14,6 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # The news posts are in a private repository. Without its key, such as in a pull request
+      # from a fork, the site is built with an empty news page.
+      - id: news
+        env:
+          KEY: ${{ secrets.NEWS_DEPLOY_KEY }}
+        run: echo "available=${KEY:+yes}" >> "$GITHUB_OUTPUT"
+      - if: steps.news.outputs.available && github.event_name != 'pull_request'
+        uses: actions/checkout@v7
+        with:
+          repository: pyrogenous/kilomc-news
+          ssh-key: ${{ secrets.NEWS_DEPLOY_KEY }}
+          persist-credentials: false
+          path: news-content
       - uses: actions/setup-node@v7
         with:
           node-version: 24

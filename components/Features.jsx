@@ -13,7 +13,7 @@ const features = [
   },
   {
     title: 'Just one file',
-    text: 'A binary of about 3.5 MB with fat LTO. Static musl builds on Linux.',
+    text: 'A binary of about 5 MB with fat LTO. Static musl builds on Linux.',
     icon: 'M14 3H6v18h12V7l-4-4v4h4M9.5 14l2.5 2.5 2.5-2.5M12 10.5v6',
   },
   {
@@ -22,9 +22,9 @@ const features = [
     icon: 'M13 2 4 14h7l-1 8 9-12h-7z',
   },
   {
-    title: 'Chunks are built once',
-    text: 'Encoded, compressed, then shared by every player.',
-    icon: 'M12 3 3 8l9 5 9-5-9-5M3 8v8l9 5 9-5V8M12 13v8',
+    title: '200 players, 55 MB',
+    text: 'All in one spot, on about 11% of a core. Chunks, chat and movement are encoded once and shared.',
+    icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6',
   },
   {
     title: 'Logins are encrypted',

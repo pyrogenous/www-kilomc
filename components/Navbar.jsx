@@ -1,6 +1,7 @@
 // Set external to true to show the external link icon after the label
 const links = [
   { href: 'https://docs.kilomc.org', label: 'Docs', external: true },
+  { href: '/news/', label: 'News', external: false },
   { href: '/contribute', label: 'Contribute', external: false },
 ]
 
@@ -41,19 +42,19 @@ export function Navbar({ path }) {
 
   return (
     <header className="sticky top-0 z-10  bg-white/80 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
-        <div className="flex items-center gap-4">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-6 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           <a href="/" aria-current={current('/')} className={`flex items-center gap-0.5 rounded-sm text-lg  ${focus}`}>
             {/* The logo is white, so invert it to black in light mode */}
-            <span className="font-display tracking-[6px] mt-0.5 font-medium">KILO</span>
+            <span className="font-display tracking-[3px] sm:tracking-[6px] mt-0.5 font-medium">KILO</span>
           </a>
-          <ul className="-mr-3 flex items-center gap-1 ">
+          <ul className="-mr-3 flex items-center sm:gap-1">
             {links.map(({ href, label, external }, index) => (
               <li key={index}>
                 <a
                   href={href}
                   aria-current={current(href)}
-                  className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 aria-[current=page]:bg-neutral-100 aria-[current=page]:text-neutral-950 dark:text-white/90 dark:hover:bg-neutral-800 dark:hover:text-white dark:aria-[current=page]:bg-neutral-800 dark:aria-[current=page]:text-white ${focus}`}
+                  className={`flex items-center gap-1 rounded-md px-2 py-2 text-sm sm:px-3 font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 aria-[current=page]:bg-neutral-100 aria-[current=page]:text-neutral-950 dark:text-white/90 dark:hover:bg-neutral-800 dark:hover:text-white dark:aria-[current=page]:bg-neutral-800 dark:aria-[current=page]:text-white ${focus}`}
                 >
                   {label}
                   {external && <ExternalIcon />}
@@ -69,7 +70,7 @@ export function Navbar({ path }) {
                 href={href}
                 aria-label={label}
                 title={label}
-                className={`block rounded-md p-2 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-white/90 dark:hover:bg-neutral-800 dark:hover:text-white ${focus}`}
+                className={`block rounded-md p-1.5 sm:p-2 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-white/90 dark:hover:bg-neutral-800 dark:hover:text-white ${focus}`}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-5">
                   <path d={icon} />

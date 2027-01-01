@@ -11,6 +11,7 @@
   "devDependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
+    "marked": "^18.4.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",

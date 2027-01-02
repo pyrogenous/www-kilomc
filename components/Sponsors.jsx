@@ -63,9 +63,9 @@ const empty = {
 /** Everyone in src/sponsors.js, in two tabs. The tabs are radio buttons, so they work without JavaScript. */
 export function Sponsors() {
   return (
-    <section aria-labelledby="sponsors" className="group pt-24">
+    <section aria-labelledby="sponsors" className="group pt-12">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h2 id="sponsors" className="text-2xl font-semibold">The people behind it</h2>
+        <h2 id="sponsors" className="text-lg font-medium">The people behind it</h2>
         <fieldset className="flex rounded-lg bg-neutral-100 p-1 dark:bg-neutral-900">
           <legend className="sr-only">Which sponsors to show</legend>
           {tabs.map(({ id, label }, index) => (

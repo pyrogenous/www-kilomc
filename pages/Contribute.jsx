@@ -6,7 +6,7 @@ import { companyTiers, memberships } from '../src/sponsors.js'
 
 const coffeePage = 'https://buymeacoffee.com/kilodev'
 // Buy Me a Coffee has no public total, so update `raised` by hand
-const goal = { currency: '€', raised: 0, target: 100 }
+const goal = { currency: '€', raised: 12, target: 100 }
 
 const repo = 'https://github.com/pyrogenous/kilocore'
 const discord = 'https://discord.gg/egHV9D7Ukc'
@@ -57,7 +57,7 @@ function Goal() {
   return (
     <section aria-labelledby="goal" className={card}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="goal" className="text-lg font-medium">Monthly goal</h2>
+        <h2 id="goal" className="text-md font-medium">Monthly goal</h2>
         <p className="font-medium tabular-nums">
           {currency}{raised} of {currency}{target}
         </p>
@@ -113,45 +113,30 @@ export function Contribute() {
         </h1>
         <p>It is free and built in the open. A coffee, a bug report or a pull request all move it forward.</p>
         <div className="pt-2">
-          <CoffeeButton>Buy me a coffee</CoffeeButton>
+          <CoffeeButton>Donate</CoffeeButton>
         </div>
       </div>
 
-      <div className="mt-6">
-        <Milestones />
-      </div>
-      <Goal />
+      <div className="mt-12">
+        <Goal />
+      </div>  
 
-      <section aria-labelledby="membership" className="pt-24">
-        <h2 id="membership" className="mb-2 text-2xl font-semibold">A coffee every month</h2>
+      <section aria-labelledby="membership" className="pt-12">
+        <h2 id="membership" className="mb-2 text-lg font-medium">Support my work</h2>
         <p className={`mb-6 ${muted}`}>Counts toward the monthly goal. Cancel whenever you like.</p>
-        <Tiers tiers={memberships} className="sm:grid-cols-2 lg:grid-cols-4" />
         <div className={`mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 ${card}`}>
           <div>
             <h3 className="text-lg font-medium">Just one coffee</h3>
             <p className={`mt-2 ${muted}`}>Pay once, as much as you want. We add your name to this page if you like.</p>
           </div>
-          <CoffeeButton>Buy me a coffee</CoffeeButton>
+          <CoffeeButton>Donate</CoffeeButton>
         </div>
-      </section>
-
-      <section aria-labelledby="company" className="pt-24">
-        <h2 id="company" className="mb-2 text-2xl font-semibold">Coffee for the whole team</h2>
-        <p className={`mb-6 ${muted}`}>For hosting providers, studios and other companies that want to help.</p>
-        <Tiers tiers={companyTiers} className="md:grid-cols-3" />
-        <p className={`mt-4 ${muted}`}>
-          Need something else?{' '}
-          <a href={discord} className={link}>
-            Talk to us on Discord
-          </a>
-          . Payments are handled by Buy Me a Coffee.
-        </p>
       </section>
 
       <Sponsors />
 
-      <section aria-labelledby="other" className="py-24">
-        <h2 id="other" className="mb-6 text-2xl font-semibold">No money? No problem</h2>
+      <section aria-labelledby="other" className="py-12">
+        <h2 id="other" className="mb-6 text-lg font-medium">Contribute in other ways</h2>
         <ul className="grid gap-4 md:grid-cols-3">
           {otherWays.map(({ title, text, action, href }) => (
             <li key={title} className={`flex flex-col items-start ${card}`}>

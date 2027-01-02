@@ -21,7 +21,7 @@ export function Milestones() {
   return (
     <section aria-labelledby="milestones" className="mx-auto max-w-7xl py-12">
       <div className="mb-6 flex items-baseline justify-between gap-4">
-        <h2 id="milestones" className="text-2xl font-semibold">How far we are</h2>
+        <h2 id="milestones" className="text-lg font-medium">How far we are</h2>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {done} of {milestones.length} done
         </p>

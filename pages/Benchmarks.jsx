@@ -5,7 +5,7 @@ import { Layout } from '../components/Layout.jsx'
 const card = 'rounded-lg bg-neutral-100 p-6 dark:bg-neutral-900'
 const muted = 'text-sm text-neutral-600 dark:text-neutral-400'
 const link =
-  'rounded-sm underline underline-offset-4 transition-colors hover:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:hover:text-neutral-400'
+  'rounded-sm font-medium underline underline-offset-4 transition-colors hover:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:hover:text-neutral-400'
 
 const date = (iso) => new Date(iso).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
 const number = (value, digits = 0) =>
@@ -28,7 +28,7 @@ function Redacted({ children }) {
 function Figure({ value, unit, label }) {
   return (
     <li className={card}>
-      <p className="text-3xl font-semibold tracking-tight tabular-nums">
+      <p className="text-lg font-semibold tracking-tight tabular-nums">
         {value} <span className="text-lg font-medium">{unit}</span>
       </p>
       <p className={`mt-1 ${muted}`}>{label}</p>
@@ -38,8 +38,8 @@ function Figure({ value, unit, label }) {
 
 function Players({ runs }) {
   return (
-    <section aria-labelledby="players" className="pt-16">
-      <h2 id="players" className="mb-2 text-2xl font-semibold">Many players</h2>
+    <section aria-labelledby="players" className="pt-12">
+      <h2 id="players" className="mb-2 text-lg font-medium">How KC performs with many active players?</h2>
       <p className={`mb-6 max-w-3xl ${muted}`}>
         Simulated players walk around and chat, all within sight of each other: the hardest case, because everyone hears
         about everyone. 100% is one processor core.
@@ -82,6 +82,23 @@ function Players({ runs }) {
   )
 }
 
+function ExternalIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-3.5"
+    >
+      <path d="M5 11 11 5M6 5h5v5" />
+    </svg>
+  )
+}
+
 function Latest({ benchmark }) {
   const { version, commit, server, command, machine, startup, load, players } = benchmark
   const conditions = [
@@ -94,12 +111,12 @@ function Latest({ benchmark }) {
   ]
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-2xl font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-neutral-100 dark:bg-neutral-900 rounded-lg px-6 py-4">
+        <h2 className="text-lg font-medium">
           Kilocore {version}
-          <span className={`block font-normal ${muted}`}><time dateTime={benchmark.date}>{date(benchmark.date)}</time></span>
+          <span className={`block font-normal ${muted}`}><time dateTime={benchmark.date}>Released on: {date(benchmark.date)}</time></span>
         </h2>
-        <Button variant="neutral" href={report(benchmark)}>Open the full report (PDF)</Button>
+        <Button variant="primary" href={report(benchmark)}>Open the full report<ExternalIcon /></Button>
       </div>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Figure value={number(startup.readyMs)} unit="ms" label={`From launch to the first answer, median of ${startup.runs} starts`} />
@@ -108,8 +125,8 @@ function Latest({ benchmark }) {
         <Figure value={number(startup.programMiB, 1)} unit="MiB" label="Size of the program" />
       </ul>
       <Players runs={players} />
-      <section aria-labelledby="machine" className="pt-16">
-        <h2 id="machine" className="mb-6 text-2xl font-semibold">Measured on this machine</h2>
+      <section aria-labelledby="machine" className="pt-12">
+        <h2 id="machine" className="mb-6 text-lg font-medium">For testing purposes this machine has been used</h2>
         <dl className={`space-y-3 text-sm ${card}`}>
           {conditions.map(([name, value]) => (
             <div key={name} className="gap-6 sm:flex">
@@ -119,7 +136,7 @@ function Latest({ benchmark }) {
           ))}
         </dl>
         <p className={`mt-4 ${muted}`}>
-          Every machine is unique and results may vary. Black bars hide private details. You can{' '}
+          Every machine is unique and results may vary. You can{' '}
           <a href="https://docs.kilomc.org/guide/performance" className={link}>run the same benchmark yourself</a>.
         </p>
       </section>
@@ -132,20 +149,20 @@ export function Benchmarks() {
   return (
     <Layout path="/benchmarks/">
       <div className="mb-12 max-w-3xl space-y-3">
-        <h1 className="text-4xl font-semibold tracking-tight">Benchmarks</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">Trust <span className="bg-linear-to-r from-pink-600 to-fuchsia-500 bg-clip-text text-transparent dark:from-pink-300 dark:to-pink-500">numbers</span>, not words :)</h1>
         <p>We measure Kilocore again for every milestone and major change, and publish what we find.</p>
       </div>
       {latest ? <Latest benchmark={latest} /> : <p className={muted}>There are no published benchmarks yet.</p>}
       {older.length > 0 && (
-        <section aria-labelledby="older" className="pt-16">
-          <h2 id="older" className="mb-4 text-2xl font-semibold">Older reports</h2>
-          <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
+        <section aria-labelledby="older" className="pt-12">
+          <h2 id="older" className="mb-4 text-lg font-medium">Check older benchmarks</h2>
+          <ul className="divide-y divide-neutral-200 dark:divide-neutral-800 bg-neutral-100 dark:bg-neutral-900 rounded-lg px-5">
             {older.map((benchmark) => (
               <li key={benchmark.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
                 <a href={report(benchmark)} className={link}>Kilocore {benchmark.version}</a>
                 <span className={`tabular-nums ${muted}`}>
-                  {number(benchmark.startup.readyMs)} ms to start, {number(benchmark.startup.idleMiB, 1)} MiB idle ·{' '}
-                  <time dateTime={benchmark.date}>{date(benchmark.date)}</time>
+                  Released on: <time dateTime={benchmark.date}>{date(benchmark.date)}</time>
+                  
                 </span>
               </li>
             ))}

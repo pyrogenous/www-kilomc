@@ -22,8 +22,8 @@ const features = [
     icon: 'M13 2 4 14h7l-1 8 9-12h-7z',
   },
   {
-    title: '200 players, 55 MB',
-    text: 'All in one spot, on about 11% of a core. Chunks, chat and movement are encoded once and shared.',
+    title: '200 players, 58 MB',
+    text: 'All in one spot, on about 13% of a core. Chunks, chat and movement are encoded once and shared.',
     icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6',
   },
   {

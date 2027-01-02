@@ -1,0 +1,57 @@
+{
+  "command": "████████\\kilocore.exe --config ████████\\server.toml",
+  "commit": "5734fb0",
+  "date": "2027-01-01",
+  "load": {
+    "connections": 64,
+    "cpuPercent": 84.22897956759422,
+    "errors": 0,
+    "peakMiB": 7.23828125,
+    "pingsPerSecond": 3838.266666666667,
+    "seconds": 30.0,
+    "waitMs": 10.70895
+  },
+  "machine": {
+    "cores": "14 physical / 20 logical (hybrid: 6 fast + 8 efficiency cores)",
+    "cpu": "Intel(R) Core(TM) i5-14600KF",
+    "os": "Windows 11 Pro",
+    "ram": "31.8 GiB"
+  },
+  "players": [
+    {
+      "chatMs": 0.728,
+      "cpuPercent": 8.421021540397959,
+      "lost": 0,
+      "packetsPerSecond": 39315.28687649577,
+      "peakMiB": 45.6484375,
+      "players": 50,
+      "seconds": 30.0051734
+    },
+    {
+      "chatMs": 1.708,
+      "cpuPercent": 10.181443791824963,
+      "lost": 0,
+      "packetsPerSecond": 158228.94096339899,
+      "peakMiB": 47.73046875,
+      "players": 100,
+      "seconds": 30.004827
+    },
+    {
+      "chatMs": 3.777,
+      "cpuPercent": 12.607114071441,
+      "lost": 0,
+      "packetsPerSecond": 633209.2677018084,
+      "peakMiB": 55.19140625,
+      "players": 200,
+      "seconds": 30.0054626
+    }
+  ],
+  "server": "kilocore (workers=1), pinned to CPUs 2-3",
+  "startup": {
+    "idleMiB": 6.232421875,
+    "programMiB": 5.03125,
+    "readyMs": 15.3076,
+    "runs": 10
+  },
+  "version": "1.0.0-alpha.1"
+}

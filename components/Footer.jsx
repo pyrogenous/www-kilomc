@@ -1,4 +1,7 @@
+import { loadBenchmarks } from '../benchmarks.js'
 import { socials } from './Navbar.jsx'
+
+const [latest] = loadBenchmarks()
 
 const quicklinks = [
   {
@@ -50,8 +53,8 @@ export function Footer() {
         <div className="max-w-md space-y-2 text-xs text-neutral-600 dark:text-white/80">
           <p>
             * Startup time and memory usage tested on Windows 11 Pro (Intel Core i5-14600KF, 31.8 GiB RAM), with Kilocore
-            configured with <code>workers=1</code> pinned to CPUs 2–3. The benchmark binary was built from a dirty git
-            commit (<code>ded1c82</code>). Full ping load uses fresh TCP connections closed with RST. Startup is
+            configured with <code>workers=1</code> pinned to CPUs 2–3. Measured with Kilocore {latest.version}{' '}
+            (commit <code>{latest.commit}</code>). Full ping load uses fresh TCP connections closed with RST. Startup is
             the median time from launch to the first status response; vanilla is Minecraft 26.3 on Java 25 with default
             settings and an existing world. Results vary by
             system and configuration.

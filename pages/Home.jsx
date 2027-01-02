@@ -1,3 +1,4 @@
+import { loadBenchmarks } from '../benchmarks.js'
 import { Layout } from '../components/Layout.jsx'
 import { Button } from '../components/Button.jsx'
 import { Compare } from '../components/Compare.jsx'
@@ -19,8 +20,13 @@ const vanillaLog = [
   [5314, '[13:00:03] [Server thread/INFO]: Done (0.170s)! For help, type "help"'],
 ]
 const kilocoreLog = [
-  [6, '2026-12-30T11:59:43.378186Z  INFO kilocore v0.2.0 listening on 0.0.0.0:25565 (online mode, icon: no) - ready in 1.2 ms'],
+  [6, '2027-01-02T15:40:51.449206Z  INFO kilocore v1.0.0-alpha.4 listening on 127.0.0.1:25599 (offline mode, icon: no) - ready in 2.1 ms'],
 ]
+
+// From the newest published benchmark. The description in index.html repeats them.
+const { startup } = loadBenchmarks()[0]
+const readyMs = Math.round(startup.readyMs)
+const idleMB = Math.round(startup.idleMiB * 1.048576)
 
 // Lightning bolts behind the word "fast": position, size, tilt and opacity
 const bolts = [
@@ -55,7 +61,7 @@ export function Home() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 py-12 lg:grid-cols-[2fr_3fr]">
         <div className="flex flex-col gap-4">
           <h1 className="mb-4 text-4xl font-semibold tracking-tight">Minecraft networking<br/>stripped to the <span className="bg-linear-to-r from-pink-600 to-fuchsia-500 bg-clip-text text-transparent dark:from-pink-300 dark:to-pink-500">minimum</span>.</h1>
-          <p>Kilocore starts in only 14ms* and consumes only 7MB of RAM*.</p>
+          <p>Kilocore starts in only {readyMs}ms* and consumes only {idleMB}MB of RAM*.</p>
           <div>
             <Button href="/get/" variant="primary" className="mr-2">
               Downloads
@@ -67,7 +73,7 @@ export function Home() {
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <Console title="java -jar server.jar nogui" label="Vanilla Minecraft server" lines={vanillaLog} duration={5394} />
-          <Console title="kilocore.exe" label="Kilocore" lines={kilocoreLog} duration={14} highlight />
+          <Console title="kilocore.exe" label="Kilocore" lines={kilocoreLog} duration={readyMs} highlight />
         </div>
       </div>
       <section aria-labelledby="fast" className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-6 py-12 lg:grid-cols-[3fr_2fr]">
